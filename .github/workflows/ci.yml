@@ -24,13 +24,16 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Validar configuración de variantes (Básica y Premium)
+        run: npm run validar:config
+
       - name: Ejecutar pruebas automatizadas
         run: npm test
 
       - name: Construir paquete (build)
         run: |
           mkdir -p dist/ventas-app
-          cp -r src public package.json package-lock.json dist/ventas-app/
+          cp -r src public config package.json package-lock.json dist/ventas-app/
           tar -czf dist/ventas-app-${{ github.sha }}.tar.gz -C dist ventas-app
 
       - name: Subir artefacto descargable
