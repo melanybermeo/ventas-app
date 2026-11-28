@@ -9,6 +9,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Agregado
 - (Cada integrante agrega aquí lo que integra en develop.)
+- Variantes **Básica** y **Premium** con feature flags (`config/basica.json`, `config/premium.json`) sobre una sola base de código; la variante se elige con la variable de entorno `VARIANTE`.
+- Funcionalidades opcionales (solo Premium): descuentos en ventas (máx. 20 %), reportes de ventas y exportación de ventas a CSV.
+- Tema de interfaz por variante (Estándar / Premium) y endpoint `/api/config`.
+- Validación automatizada de la configuración (`npm run validar:config`) integrada al pipeline de CI, y pruebas de las dos variantes.
+- Modelo de características en `docs/modelo-caracteristicas.drawio`.
+
+### Cambiado
+- `/api/health` informa la variante activa; el artefacto del build incluye la carpeta `config/`.
 
 ## [1.0.0] - AAAA-MM-DD
 

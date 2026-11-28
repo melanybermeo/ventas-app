@@ -5,7 +5,10 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "start:basica": "node src/server.js basica 3000",
+    "start:premium": "node src/server.js premium 3001",
     "dev": "node --watch src/server.js",
+    "validar:config": "node scripts/validar-config.js",
     "test": "jest"
   },
   "engines": {
