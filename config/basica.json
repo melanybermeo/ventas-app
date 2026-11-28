@@ -1,0 +1,13 @@
+{
+  "variante": "basica",
+  "nombre": "VentasPro Básica",
+  "tema": "estandar",
+  "funcionalidades": {
+    "reportes": false,
+    "exportarCsv": false,
+    "descuentos": false
+  },
+  "limites": {
+    "descuentoMaximo": 0
+  }
+}
