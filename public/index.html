@@ -150,6 +150,23 @@
     .toast .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     @keyframes entrar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
+    /* ---------- Variantes (tema alternativo: estandar | premium) ---------- */
+    .badge-variante { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #eef1f6; color: #475069; }
+    body[data-tema="premium"] {
+      --primary: #b7791f; --primary-dark: #8a5a12; --primary-soft: #fdf3dc; --side: #1d1608; --side-text: #cdbf9f;
+    }
+    body[data-tema="premium"] .login-brand {
+      background: radial-gradient(circle at 20% 20%, #f2c14e 0, transparent 45%),
+                  radial-gradient(circle at 80% 80%, #b7791f 0, transparent 40%),
+                  linear-gradient(135deg, #5a3d0c, #1d1608);
+    }
+    body[data-tema="premium"] .badge-variante { background: linear-gradient(135deg, #f2c14e, #b7791f); color: #fff; }
+    body[data-tema="premium"] nav button.activo { background: rgba(242,193,78,.18); }
+    body[data-tema="premium"] .avatar { background: linear-gradient(135deg, #f2c14e, #b7791f); }
+    .totales .descuento { color: var(--ok); }
+    body[data-tema="premium"] .field input:focus, body[data-tema="premium"] .field select:focus { box-shadow: 0 0 0 3px rgba(183,121,31,.18); }
+    .btn-export { height: 36px; text-decoration: none; }
+
     @media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
     @media (max-width: 820px) {
       .login { grid-template-columns: 1fr; } .login-brand { display: none; }
@@ -165,7 +182,7 @@
     <div class="login-brand">
       <div class="logo">
         <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></div>
-        VentasPro
+        <span class="marca">VentasPro</span>
       </div>
       <div>
         <h2>Gestiona tus ventas en un solo lugar.</h2>
@@ -191,7 +208,7 @@
     <aside>
       <div class="logo">
         <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></div>
-        VentasPro
+        <span class="marca">VentasPro</span>
       </div>
       <div class="nav-label">Menú</div>
       <nav>
@@ -199,14 +216,16 @@
         <button data-vista="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Productos</button>
         <button data-vista="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Clientes</button>
         <button data-vista="ventas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Nueva venta</button>
+        <button data-vista="reportes" data-funcionalidad="reportes" class="oculto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="4" width="3" height="13" rx="1"/></svg>Reportes</button>
       </nav>
-      <div class="side-footer">IVA aplicado: 15 %</div>
+      <div class="side-footer">IVA aplicado: 15 %<br><span id="pie-variante"></span></div>
     </aside>
 
     <div class="content">
       <header class="topbar">
         <div><h1 id="titulo">Panel</h1><div class="sub" id="subtitulo">Resumen general del negocio</div></div>
         <div class="user">
+          <span class="badge-variante" id="badge-variante">—</span>
           <span class="badge-version" id="version">v—</span>
           <div class="avatar" id="avatar">A</div>
           <div><div class="user-name" id="nombre-usuario">—</div><button class="logout" onclick="cerrarSesion()">Cerrar sesión</button></div>
@@ -285,10 +304,36 @@
               <div class="card-head"><div><h2>Resumen</h2><p>Valores calculados con IVA 15 %</p></div></div>
               <div class="totales">
                 <div><span>Subtotal</span><span id="r-subtotal">$0.00</span></div>
+                <div class="descuento oculto" data-funcionalidad="descuentos"><span id="r-descuento-label">Descuento</span><span id="r-descuento">-$0.00</span></div>
                 <div><span>IVA (15 %)</span><span id="r-iva">$0.00</span></div>
                 <div class="total"><span>Total</span><span id="r-total">$0.00</span></div>
               </div>
+              <div class="field oculto" data-funcionalidad="descuentos">
+                <label for="v-descuento" id="v-descuento-label">Descuento (%)</label>
+                <input id="v-descuento" type="number" min="0" step="1" value="0" oninput="pintarCarrito()">
+              </div>
               <button class="btn btn-primary btn-block" onclick="registrarVenta()">Registrar venta</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reportes (funcionalidad opcional: solo variante Premium) -->
+        <section data-seccion="reportes" class="oculto">
+          <div class="stats">
+            <div class="stat"><div class="stat-icon i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="valor" id="rp-total">$0.00</div><div class="etiqueta">Total vendido</div></div></div>
+            <div class="stat"><div class="stat-icon i-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L21 8H6"/></svg></div><div><div class="valor" id="rp-ventas">0</div><div class="etiqueta">Ventas</div></div></div>
+            <div class="stat"><div class="stat-icon i-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><div><div class="valor" id="rp-ticket">$0.00</div><div class="etiqueta">Ticket promedio</div></div></div>
+            <div class="stat"><div class="stat-icon i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div><div><div class="valor" id="rp-descuentos">$0.00</div><div class="etiqueta">Descuentos otorgados</div></div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><div><h2>Productos más vendidos</h2><p>Unidades e ingresos por producto</p></div>
+                <a class="btn btn-light btn-export oculto" data-funcionalidad="exportarCsv" href="/api/reportes/ventas.csv">Exportar ventas (CSV)</a></div>
+              <div class="table-wrap"><table><thead><tr><th>Producto</th><th class="num">Unidades</th><th class="num">Ingresos</th></tr></thead><tbody id="tabla-top"></tbody></table></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><h2>Ventas por cliente</h2><p>Clientes ordenados por monto</p></div></div>
+              <div class="table-wrap"><table><thead><tr><th>Cliente</th><th class="num">Compras</th><th class="num">Total</th></tr></thead><tbody id="tabla-por-cliente"></tbody></table></div>
             </div>
           </div>
         </section>
@@ -305,6 +350,10 @@
     const iniciales = (n) => String(n).split(' ').filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
     const IVA = 0.15;
 
+    // Configuración de la variante activa (la entrega el servidor en /api/config)
+    let config = { variante: '', nombre: 'VentasPro', funcionalidades: {}, limites: { descuentoMaximo: 0 } };
+    const activa = (f) => config.funcionalidades[f] === true;
+
     let datos = { productos: [], clientes: [], ventas: [] };
     let carrito = [];
 
@@ -312,8 +361,23 @@
       panel: ['Panel', 'Resumen general del negocio'],
       productos: ['Productos', 'Administra el catálogo y el stock'],
       clientes: ['Clientes', 'Registro de clientes'],
-      ventas: ['Nueva venta', 'Registra una venta y calcula el total']
+      ventas: ['Nueva venta', 'Registra una venta y calcula el total'],
+      reportes: ['Reportes', 'Indicadores de ventas (funcionalidad Premium)']
     };
+
+    // ---------- Variante (feature flags) ----------
+    async function cargarConfig() {
+      config = await api('/api/config');
+      document.title = `${config.nombre} · Sistema de Ventas`;
+      document.body.dataset.tema = config.tema;
+      document.querySelectorAll('.marca').forEach((el) => { el.textContent = config.nombre; });
+      $('badge-variante').textContent = config.variante === 'premium' ? '★ Premium' : 'Básica';
+      $('pie-variante').textContent = `Variante: ${config.nombre}`;
+      // Muestra solo los elementos cuya funcionalidad está activa en esta variante
+      document.querySelectorAll('[data-funcionalidad]').forEach((el) => el.classList.toggle('oculto', !activa(el.dataset.funcionalidad)));
+      $('v-descuento').max = config.limites.descuentoMaximo;
+      $('v-descuento-label').textContent = `Descuento (%) · máximo ${config.limites.descuentoMaximo} %`;
+    }
 
     async function api(url, metodo = 'GET', cuerpo) {
       const res = await fetch(url, { method: metodo, headers: { 'Content-Type': 'application/json' }, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
@@ -368,6 +432,20 @@
       const [productos, clientes, ventas] = await Promise.all([api('/api/productos'), api('/api/clientes'), api('/api/ventas')]);
       datos = { productos, clientes, ventas };
       pintarPanel(); pintarProductos(); pintarClientes(); pintarSelects(); pintarCarrito();
+      if (activa('reportes')) pintarReportes(await api('/api/reportes'));
+    }
+
+    function pintarReportes(r) {
+      $('rp-total').textContent = dinero(r.totalVendido);
+      $('rp-ventas').textContent = r.cantidadVentas;
+      $('rp-ticket').textContent = dinero(r.ticketPromedio);
+      $('rp-descuentos').textContent = dinero(r.descuentosOtorgados);
+      $('tabla-top').innerHTML = r.productosMasVendidos.length
+        ? r.productosMasVendidos.map((p) => `<tr><td class="strong">${esc(p.nombre)}</td><td class="num">${p.unidades}</td><td class="num">${dinero(p.ingresos)}</td></tr>`).join('')
+        : '<tr><td colspan="3" class="empty">Registra ventas para ver el reporte</td></tr>';
+      $('tabla-por-cliente').innerHTML = r.ventasPorCliente.length
+        ? r.ventasPorCliente.map((c) => `<tr><td><div class="cell-user"><div class="mini-avatar">${esc(iniciales(c.nombre))}</div>${esc(c.nombre)}</div></td><td class="num">${c.compras}</td><td class="num strong">${dinero(c.total)}</td></tr>`).join('')
+        : '<tr><td colspan="3" class="empty">Aún no hay ventas</td></tr>';
     }
 
     function estadoStock(stock) {
@@ -456,18 +534,28 @@
       $('carrito').innerHTML = carrito.length
         ? carrito.map((i) => `<div class="cart-item"><div><div class="strong">${esc(i.nombre)}</div><div class="muted">${i.cantidad} × ${dinero(i.precio)}</div></div><div style="display:flex;align-items:center;gap:10px"><b>${dinero(i.cantidad * i.precio)}</b><button class="btn-icon" title="Quitar" onclick="quitarDelCarrito(${i.productoId})">✕</button></div></div>`).join('')
         : '<div class="empty">El carrito está vacío</div>';
-      const subtotal = Math.round(carrito.reduce((s, i) => s + i.precio * i.cantidad, 0) * 100) / 100;
-      const iva = Math.round(subtotal * IVA * 100) / 100;
+      // Mismo cálculo que calcularTotales() del servidor: el descuento se aplica antes del IVA
+      const r2 = (n) => Math.round(n * 100) / 100;
+      const pct = activa('descuentos') ? (Number($('v-descuento').value) || 0) : 0;
+      const subtotal = r2(carrito.reduce((s, i) => s + i.precio * i.cantidad, 0));
+      const descuento = r2(subtotal * pct / 100);
+      const base = r2(subtotal - descuento);
+      const iva = r2(base * IVA);
       $('r-subtotal').textContent = dinero(subtotal);
+      $('r-descuento-label').textContent = `Descuento (${pct} %)`;
+      $('r-descuento').textContent = '-' + dinero(descuento);
       $('r-iva').textContent = dinero(iva);
-      $('r-total').textContent = dinero(subtotal + iva);
+      $('r-total').textContent = dinero(r2(base + iva));
     }
 
     async function registrarVenta() {
       if (!carrito.length) return aviso('Agrega al menos un producto', 'error');
       try {
-        const v = await api('/api/ventas', 'POST', { clienteId: Number($('v-cliente').value), items: carrito.map(({ productoId, cantidad }) => ({ productoId, cantidad })) });
+        const cuerpo = { clienteId: Number($('v-cliente').value), items: carrito.map(({ productoId, cantidad }) => ({ productoId, cantidad })) };
+        if (activa('descuentos')) cuerpo.descuento = Number($('v-descuento').value) || 0;
+        const v = await api('/api/ventas', 'POST', cuerpo);
         carrito = [];
+        $('v-descuento').value = 0;
         aviso(`Venta #${v.id} registrada · Total ${dinero(v.total)}`);
         await cargarTodo();
         irA('panel');
@@ -475,9 +563,12 @@
     }
 
     // ---------- Inicio ----------
-    api('/api/health').then((r) => { $('version').textContent = 'v' + r.version; }).catch(() => {});
-    const guardado = sessionStorage.getItem('usuario');
-    if (guardado) entrar(JSON.parse(guardado));
+    (async () => {
+      try { await cargarConfig(); } catch (err) { aviso('No se pudo cargar la configuración de la variante', 'error'); }
+      api('/api/health').then((r) => { $('version').textContent = 'v' + r.version; }).catch(() => {});
+      const guardado = sessionStorage.getItem('usuario');
+      if (guardado) entrar(JSON.parse(guardado));
+    })();
   </script>
 </body>
 </html>

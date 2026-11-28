@@ -1,0 +1,13 @@
+{
+  "variante": "premium",
+  "nombre": "VentasPro Premium",
+  "tema": "premium",
+  "funcionalidades": {
+    "reportes": true,
+    "exportarCsv": true,
+    "descuentos": true
+  },
+  "limites": {
+    "descuentoMaximo": 20
+  }
+}
